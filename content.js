@@ -120,6 +120,15 @@
     const wrapper = document.createElement("div");
     wrapper.className = "yhbd-checkbox-wrapper";
 
+    // YouTube has started showing its own hover icon (an "Ask"/Gemini
+    // sparkle) in the top-left corner of regular video thumbnails -- the
+    // exact spot our checkbox used to live, which let it cover the checkbox
+    // and swallow the click. Shorts tiles don't show that icon and were
+    // never affected, so only regular-video rows get moved to the opposite
+    // corner; Shorts keep the original placement untouched.
+    const isShorts = /^(ytd-reel-item-renderer|ytm-shorts-lockup-view-model)/i.test(row.tagName);
+    wrapper.classList.add(isShorts ? "yhbd-shorts" : "yhbd-regular");
+
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "yhbd-checkbox";

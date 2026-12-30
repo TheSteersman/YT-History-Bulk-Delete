@@ -12,8 +12,9 @@ own UI uses, just looped across everything you checked.
 1. Open `chrome://extensions`.
 2. Turn on "Developer mode" (top-right toggle).
 3. Click "Load unpacked" and select this `yt-history-bulk-delete` folder.
-4. Go to youtube.com/feed/history. You should see a small checkbox appear
-   in the top-left corner of each video's thumbnail.
+4. Go to youtube.com/feed/history. Once there, refresh and a small checkbox will appear in a corner of each video's thumbnail (top-right for regular videos, top-left for Shorts).
+5. Check all that you want to delete and click on "Delete".
+6. Stay on the page while it automatically deletes videos and shorts from your Watch History.
 
 ## Using it
 
@@ -108,6 +109,22 @@ refreshing), but their checkbox stayed checked on screen because nothing
 about a Short's tile visibly changes the way a regular video's does. The
 checkbox is now cleared immediately after a successful click instead of
 waiting on a visual confirmation that Shorts never provide.
+
+## v1.0.6 update
+
+YouTube added a new hover icon (an "Ask"/Gemini-style sparkle button) to the
+same top-left corner of regular video thumbnails where the checkbox lived,
+and it was sitting on top of the checkbox, swallowing the click. Shorts
+tiles don't show that icon and were never affected.
+
+Fix: regular-video checkboxes now sit in the top-right corner of the
+thumbnail instead of fighting that icon for the same spot. Shorts keep
+their original top-left placement, since nothing was wrong there.
+
+To pick up this version: `chrome://extensions` -> reload the extension,
+then refresh the history page. If YouTube moves that icon around again (or
+adds another one), tell me where the checkbox is getting covered this time
+and we'll move it again.
 
 ## Known limitations -- read this before relying on it
 

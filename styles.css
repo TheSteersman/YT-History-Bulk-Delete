@@ -3,12 +3,21 @@
   position: absolute;
   top: 8px;
   left: 8px;
-  z-index: 2147483000;
+  z-index: 2147483647; /* true CSS max -- belt-and-suspenders on top of the repositioning below */
   background: rgba(15, 15, 15, 0.75);
   border-radius: 4px;
   padding: 4px;
   line-height: 0;
   pointer-events: auto;
+}
+
+/* Regular videos: YouTube now shows its own hover icon in the top-left
+   corner of the thumbnail (see content.js). Move off of it entirely rather
+   than fight over which element wins the overlap. Shorts tiles don't show
+   that icon, so .yhbd-shorts below keeps the original top-left spot. */
+.yhbd-checkbox-wrapper.yhbd-regular {
+  left: auto;
+  right: 8px;
 }
 
 .yhbd-checkbox {
